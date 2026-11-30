@@ -49,7 +49,7 @@ print(response.read().decode())
         stage('Push to Docker Hub') {
            steps {
               withCredentials([
-                 usernamepassword(
+                 usernamePassword(
                     credentialsId: 'dockerhub-credentials',
                     usernameVariable: 'DOCKER_USER' ,
                     passwordVariable: 'DOCKER_PASS'
