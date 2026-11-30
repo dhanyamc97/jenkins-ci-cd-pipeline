@@ -41,9 +41,39 @@ response = urllib.request.urlopen(
 )
 print(response.read().decode())
 "
-                '''
+                 '''
             }
         }
+
+        
+       stage('Push to Docker Hub') {
+           steps {
+               withCredentials([
+                   usernamePassword(
+                       credentialsId: 'dockerhub-credentials',
+                       usernameVariable: 'DOCKER_USER',
+                       passwordVariable: 'DOCKER_PASS'
+            )
+        ]) {
+               sh '''
+                echo "$DOCKER_PASS" | docker login \
+                    -u "$DOCKER_USER" --password-stdin
+
+                docker tag ${IMAGE_NAME}:${BUILD_NUMBER} \
+                    "$DOCKER_USER/jenkins-flask-app:${BUILD_NUMBER}"
+
+                docker tag ${IMAGE_NAME}:${BUILD_NUMBER} \
+                    "$DOCKER_USER/jenkins-flask-app:latest"
+
+                docker push "$DOCKER_USER/jenkins-flask-app:${BUILD_NUMBER}"
+
+                docker push "$DOCKER_USER/jenkins-flask-app:latest"
+
+                docker logout
+            '''
+        }
+    }
+}
 
         stage('Deploy Application') {
             steps {
