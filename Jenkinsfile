@@ -46,17 +46,17 @@ print(response.read().decode())
         }
 
         
-       stage('Push to Docker Hub') {
+        stage('Push to Docker Hub') {
            steps {
-               withCredentials([
-                   usernamePassword(
-                       credentialsId: 'dockerhub-credentials',
-                       usernameVariable: 'DOCKER_USER',
-                       passwordVariable: 'DOCKER_PASS'
-            )
-        ]) {
-               sh '''
-                echo "$DOCKER_PASS" | docker login \
+              withCredentials([
+                 usernamepassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USER' ,
+                    passwordVariable: 'DOCKER_PASS'
+                 )
+             ]) {
+                 sh '''
+                   echo "$DOCKER_PASS" | docker login \
                     -u "$DOCKER_USER" --password-stdin
 
                 docker tag ${IMAGE_NAME}:${BUILD_NUMBER} \
@@ -71,10 +71,10 @@ print(response.read().decode())
 
                 docker logout
             '''
-        }
-    }
-}
+            }
 
+        }
+     }           
         stage('Deploy Application') {
             steps {
                 sh '''
